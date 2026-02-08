@@ -1,0 +1,52 @@
+package components
+
+// ErrorPageData holds data for rendering the error page
+type ErrorPageData struct {
+	Lang string
+	Dir  string
+	T    func(lang string, key string, data ...map[string]interface{}) string
+}
+
+// ErrorPage renders a user-friendly error page with i18n support
+templ ErrorPage(data ErrorPageData) {
+	<!DOCTYPE html>
+	<html lang={ data.Lang } dir={ data.Dir }>
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>{ data.T(data.Lang, "errors.generic_error_title") }</title>
+			<link rel="stylesheet" href="/static/css/output.css"/>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+		</head>
+		<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+			<div class="max-w-md w-full">
+				<div class="bg-white rounded-lg shadow-lg p-8 text-center">
+					<!-- Error Icon -->
+					<div class="mb-6">
+						<div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-100">
+							<i class="fa-solid fa-exclamation-triangle text-red-600 text-4xl"></i>
+						</div>
+					</div>
+					<!-- Error Title -->
+					<h1 class="text-2xl font-bold text-slate-900 mb-4">
+						{ data.T(data.Lang, "errors.generic_error_title") }
+					</h1>
+					<!-- Error Message -->
+					<p class="text-slate-600 mb-4">
+						{ data.T(data.Lang, "errors.generic_error_message") }
+					</p>
+					<p class="text-slate-500 text-sm mb-8">
+						{ data.T(data.Lang, "errors.contact_support") }
+					</p>
+					<!-- Action Button -->
+					<a
+						href="/"
+						class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors"
+					>
+						{ data.T(data.Lang, "common.back") }
+					</a>
+				</div>
+			</div>
+		</body>
+	</html>
+}

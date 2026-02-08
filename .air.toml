@@ -1,0 +1,26 @@
+env_files = [ ".env" ]
+
+[build]
+cmd = "make build"
+bin = "./bin/ghast-app"
+args_bin = ["server"]
+include_dir = ["cmd", "internal", "web"]
+delay = 1000 # ms
+stop_on_error = true
+log = "build-errors.log"
+exclude_dir = ["assets", "tmp", "vendor", "node_modules", "web/static/css/output.css", "bin", "data"]
+exclude_file = []
+exclude_regex = ["_test.go", "_templ.go"]
+exclude_unchanged = false
+follow_symlink = false
+include_ext = ["go", "html", "css", "js", "toml", "templ", "env", "sql"]
+kill_delay = 500 # ms
+send_interrupt = false
+color = true
+log_color_main = "cyan"
+log_color_build = "yellow"
+log_color_runner = "green"
+log_color_app = "white"
+
+[log]
+time = true

@@ -1,0 +1,48 @@
+package components
+
+// Base layout for admin pages
+templ Layout(title string, lang string, dir string) {
+	@LayoutWithClass(title, lang, dir, "bg-gray-50")
+}
+
+// LayoutWithClass allows specifying a custom body class
+templ LayoutWithClass(title string, lang string, dir string, bodyClass string) {
+	<!DOCTYPE html>
+	<html lang={ lang } dir={ dir }>
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>{ title } - SignMeUp</title>
+			<!-- Tailwind CSS -->
+			<link href="/static/css/output.css" rel="stylesheet"/>
+			<!-- Font Awesome 6.5 -->
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+			<!-- HTMX 2.0 -->
+			<script src="https://unpkg.com/htmx.org@2.0.4" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+			<!-- Alpine.js 3.x -->
+			<script src="https://unpkg.com/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+			<style>
+				[x-cloak] { display: none !important; }
+				/* HTMX indicator - hidden by default */
+				.htmx-indicator {
+					display: none;
+				}
+				/* Show when HTMX is making a request */
+				.htmx-request .htmx-indicator {
+					display: inline-block;
+				}
+				/* Smooth fade-in animation */
+				@keyframes fadeIn {
+					from { opacity: 0; }
+					to { opacity: 1; }
+				}
+				.animate-in {
+					animation: fadeIn 0.5s ease-in-out;
+				}
+			</style>
+		</head>
+		<body class={ bodyClass }>
+			{ children... }
+		</body>
+	</html>
+}

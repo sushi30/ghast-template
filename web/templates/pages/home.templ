@@ -1,0 +1,74 @@
+package pages
+
+import (
+	"github.com/ghast/template/web/templates/components"
+)
+
+// Home renders the home page
+templ Home(lang string, dir string, exampleName string) {
+	@components.Layout("Home", lang, dir) {
+		<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+			<div class="bg-white rounded-2xl shadow-xl p-8 max-w-2xl w-full text-center">
+				<div class="mb-6">
+					<h1 class="text-4xl font-bold text-gray-900 mb-2">
+						Ghast Template
+					</h1>
+					<p class="text-lg text-gray-600">
+						A production-ready Go web application template
+					</p>
+				</div>
+				
+				<div class="bg-gray-50 rounded-lg p-6 mb-6">
+					<h2 class="text-xl font-semibold text-gray-800 mb-3">
+						Features
+					</h2>
+					<ul class="text-left space-y-2 text-gray-700">
+						<li class="flex items-center">
+							<span class="text-green-500 mr-2">✓</span>
+							<strong>Go</strong> - Backend server with Chi router
+						</li>
+						<li class="flex items-center">
+							<span class="text-green-500 mr-2">✓</span>
+							<strong>Templ</strong> - Type-safe HTML templates
+						</li>
+						<li class="flex items-center">
+							<span class="text-green-500 mr-2">✓</span>
+							<strong>Tailwind CSS</strong> - Utility-first styling
+						</li>
+						<li class="flex items-center">
+							<span class="text-green-500 mr-2">✓</span>
+							<strong>HTMX + Alpine.js</strong> - Interactive frontend
+						</li>
+						<li class="flex items-center">
+							<span class="text-green-500 mr-2">✓</span>
+							<strong>SQLite</strong> - Embedded database
+						</li>
+						<li class="flex items-center">
+							<span class="text-green-500 mr-2">✓</span>
+							<strong>i18n</strong> - Multi-language support
+						</li>
+					</ul>
+				</div>
+				
+				<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+					<p class="text-sm text-blue-800">
+						<strong>Database Example:</strong> { exampleName }
+					</p>
+				</div>
+				
+				<div class="flex justify-center space-x-4">
+					@components.Button(components.ButtonProps{
+						Text:  "Get Started",
+						Theme: components.ButtonThemePrimary,
+						Href:  "/health",
+					})
+					@components.Button(components.ButtonProps{
+						Text:  "Documentation",
+						Theme: components.ButtonThemeSecondary,
+						Href:  "https://github.com/ghast/template",
+					})
+				</div>
+			</div>
+		</div>
+	}
+}

@@ -1,0 +1,18 @@
+package components
+
+templ PageHeader(title string) {
+	<header class="bg-white border-b border-slate-200 px-4 py-3 md:px-8 md:py-4">
+		<div class="flex items-center justify-between">
+			<button
+				@click="sidebarOpen = !sidebarOpen"
+				class="md:hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+			>
+				<i class="fa-solid fa-bars text-xl"></i>
+			</button>
+			<h1 class="text-xl font-semibold text-slate-900 md:text-2xl">{ title }</h1>
+			<div class="htmx-indicator">
+				<i class="fa-solid fa-spinner fa-spin text-indigo-600"></i>
+			</div>
+		</div>
+	</header>
+}

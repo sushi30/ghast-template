@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@source "../web/templates/**/*.templ";
+@source "../web/templates/**/*_templ.go";
+@source "../internal/web/**/*.go";
+
+@utility ltr-numbers {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@utility sidebar-active {
+  background-color: rgb(30 41 59);
+  color: rgb(255 255 255);
+}
+
+@utility sidebar-inactive {
+  color: rgb(203 213 225);
+
+  &:hover {
+    background-color: rgb(30 41 59);
+    color: rgb(255 255 255);
+  }
+}
+
+/* Button Theme Utilities */
+@utility btn-primary {
+  background-color: rgb(37 99 235);
+  color: rgb(255 255 255);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover:not(:disabled) {
+    background-color: rgb(29 78 216);
+  }
+}
+
+@utility btn-secondary {
+  background-color: rgb(71 85 105);
+  color: rgb(255 255 255);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover:not(:disabled) {
+    background-color: rgb(51 65 85);
+  }
+}
+
+@utility btn-info {
+  background-color: rgb(8 145 178);
+  color: rgb(255 255 255);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover:not(:disabled) {
+    background-color: rgb(14 116 144);
+  }
+}
+
+@utility btn-cancelled {
+  background-color: rgb(148 163 184);
+  color: rgb(255 255 255);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover:not(:disabled) {
+    background-color: rgb(100 116 139);
+  }
+}
+
+@utility btn-warning {
+  background-color: rgb(202 138 4);
+  color: rgb(255 255 255);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover:not(:disabled) {
+    background-color: rgb(161 98 7);
+  }
+}
+
+@utility btn-error {
+  background-color: rgb(220 38 38);
+  color: rgb(255 255 255);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover:not(:disabled) {
+    background-color: rgb(185 28 28);
+  }
+}
+
+@utility btn-disabled {
+  background-color: rgb(203 213 225);
+  color: rgb(71 85 105);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  cursor: not-allowed;
+}
+

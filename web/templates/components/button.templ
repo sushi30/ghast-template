@@ -1,0 +1,91 @@
+package components
+
+type ButtonTheme string
+
+const (
+	ButtonThemePrimary   ButtonTheme = "primary"
+	ButtonThemeSecondary ButtonTheme = "secondary"
+	ButtonThemeInfo      ButtonTheme = "info"
+	ButtonThemeCancelled ButtonTheme = "cancelled"
+	ButtonThemeWarning   ButtonTheme = "warning"
+	ButtonThemeError     ButtonTheme = "error"
+)
+
+type ButtonProps struct {
+	Text      string
+	Theme     ButtonTheme
+	Icon      string        // Font Awesome icon class (e.g., "fa-solid fa-check")
+	IconAfter bool          // If true, icon appears after text
+	Href      templ.SafeURL // For link-style buttons
+	Disabled  bool
+	FullWidth bool
+	Type      string // For button elements: "button", "submit", etc.
+	OnClick   string // JavaScript onclick handler
+}
+
+// getThemeClass returns the CSS utility class for each theme
+func getThemeClass(theme ButtonTheme, disabled bool) string {
+	if disabled {
+		return "btn-disabled"
+	}
+
+	switch theme {
+	case ButtonThemePrimary:
+		return "btn-primary"
+	case ButtonThemeSecondary:
+		return "btn-secondary"
+	case ButtonThemeInfo:
+		return "btn-info"
+	case ButtonThemeCancelled:
+		return "btn-cancelled"
+	case ButtonThemeWarning:
+		return "btn-warning"
+	case ButtonThemeError:
+		return "btn-error"
+	default:
+		return "btn-primary"
+	}
+}
+
+templ Button(props ButtonProps) {
+	if props.Href != "" && !props.Disabled {
+		<!-- Link-style button -->
+		<a
+			href={ props.Href }
+			class={
+				"inline-block text-center",
+				getThemeClass(props.Theme, props.Disabled),
+				templ.KV("w-full", props.FullWidth),
+				templ.KV("block", props.FullWidth),
+			}
+		>
+			if props.Icon != "" && !props.IconAfter {
+				<i class={ props.Icon, "mr-2" }></i>
+			}
+			{ props.Text }
+			if props.Icon != "" && props.IconAfter {
+				<i class={ props.Icon, "ml-2" }></i>
+			}
+		</a>
+	} else {
+		<!-- Button element -->
+		<button
+			if props.Type != "" {
+				type={ props.Type }
+			}
+			disabled?={ props.Disabled }
+			class={
+				getThemeClass(props.Theme, props.Disabled),
+				templ.KV("w-full", props.FullWidth),
+			}
+		>
+			if props.Icon != "" && !props.IconAfter {
+				<i class={ props.Icon, "mr-2" }></i>
+			}
+			{ props.Text }
+			if props.Icon != "" && props.IconAfter {
+				<i class={ props.Icon, "ml-2" }></i>
+			}
+		</button>
+	}
+}

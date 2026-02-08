@@ -1,0 +1,8 @@
+package components
+
+templ LanguageSwitcher(currentLang string) {
+	<select onchange="window.location.href='?lang='+this.value" class="text-sm border rounded px-2 py-1 text-gray-700">
+		<option value="he" selected?={ currentLang == "he" }>עברית</option>
+		<option value="en" selected?={ currentLang == "en" }>English</option>
+	</select>
+}
